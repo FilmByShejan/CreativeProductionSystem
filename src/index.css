@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* OLAYO Design System - white base with yellow/orange accents */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* OLAYO light theme: white base, orange primary, yellow accents */
+    --background: 42 100% 98%;
+    --foreground: 24 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 10% 10%;
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 45 100% 92%;
+    --secondary-foreground: 24 70% 22%;
+    --muted: 42 60% 95%;
+    --muted-foreground: 24 10% 42%;
+    --accent: 45 100% 88%;
+    --accent-foreground: 24 70% 22%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 35 35% 87%;
+    --input: 35 35% 82%;
+    --ring: 24 95% 53%;
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 24 10% 12%;
+    --sidebar-primary: 24 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 45 100% 90%;
+    --sidebar-accent-foreground: 24 70% 22%;
+    --sidebar-border: 35 35% 87%;
+    --sidebar-ring: 24 95% 53%;
+  }
+
+  .dark {
+    /* Kept aligned with the OLAYO light palette so any dark token usage stays on-brand */
+    --background: 42 100% 98%;
+    --foreground: 24 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 10% 10%;
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 45 100% 92%;
+    --secondary-foreground: 24 70% 22%;
+    --muted: 42 60% 95%;
+    --muted-foreground: 24 10% 42%;
+    --accent: 45 100% 88%;
+    --accent-foreground: 24 70% 22%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 35 35% 87%;
+    --input: 35 35% 82%;
+    --ring: 24 95% 53%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 24 10% 12%;
+    --sidebar-primary: 24 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 45 100% 90%;
+    --sidebar-accent-foreground: 24 70% 22%;
+    --sidebar-border: 35 35% 87%;
+    --sidebar-ring: 24 95% 53%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* Status colors */
+:root {
+  --status-success: 142 55% 32%;
+  --status-warning: 34 92% 42%;
+  --status-error: 0 72% 45%;
+  --status-info: 198 78% 38%;
+
+  /* Project mode colors */
+  --mode-web: 198 78% 38%;
+  --mode-media: 24 95% 53%;
+  --mode-design: 45 100% 40%;
+
+  /* Kanban column colors */
+  --kanban-backlog: 24 10% 45%;
+  --kanban-todo: 198 78% 38%;
+  --kanban-progress: 24 95% 53%;
+  --kanban-qa: 34 92% 42%;
+  --kanban-deploy: 142 55% 32%;
+}
+
+.auth-theme {
+  --background: 42 100% 98%;
+  --foreground: 24 10% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 24 10% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 24 10% 10%;
+  --primary: 24 95% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 45 100% 92%;
+  --secondary-foreground: 24 70% 22%;
+  --muted: 42 60% 95%;
+  --muted-foreground: 24 10% 42%;
+  --accent: 45 100% 88%;
+  --accent-foreground: 24 70% 22%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 35 35% 87%;
+  --input: 35 35% 82%;
+  --ring: 24 95% 53%;
+  --status-success: 142 55% 32%;
+  --status-warning: 34 92% 42%;
+  --status-error: 0 72% 45%;
+  --status-info: 198 78% 38%;
+}
+
+/* Custom scrollbar for dark mode */
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+
+  /* Glass effect for panels */
+  .glass {
+    @apply bg-card/80 backdrop-blur-xl;
+  }
+
+  /* Slide-over animation */
+  .slide-over-enter {
+    animation: slideIn 0.2s ease-out;
+  }
+
+  .slide-over-exit {
+    animation: slideOut 0.2s ease-in;
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideOut {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+
+  /* Command palette backdrop */
+  .command-overlay {
+    @apply fixed inset-0 bg-background/80 backdrop-blur-sm z-50;
+  }
+
+  /* Kanban drag styles */
+  .kanban-card-dragging {
+    @apply opacity-50 rotate-2 scale-105;
+  }
+
+  /* Status badges */
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.15s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
